@@ -46,15 +46,15 @@ public static class HudClockSetup
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 1f);
         panel.anchoredPosition = new Vector2(-24f, -20f);
         panel.sizeDelta = new Vector2(520f, 0f);
-        //translucent backing keeps it readable over any background
-        panel.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.45f);
+        //dialogue-box style backing (grey pixel panel), like the rest of the UI
+        SegUIKit.Box(panel.gameObject, PixelBox.Panel, SegUIKit.Paper);
         SegUIKit.Column(panel, 4f, 12).childAlignment = TextAnchor.UpperRight;
         panel.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
         Material material = WhiteFaceMaterial();
         TextMeshProUGUI clock = NewLabel("Clock", panel, layer, material, "Sun 6:40 AM  -  Day 1", 30f, Color.white, FontStyles.Bold);
         TextMeshProUGUI next = NewLabel("Next Activity", panel, layer, material, "Next: Count at 12:00 PM", 20f,
-            new Color(0.85f, 0.85f, 0.8f), FontStyles.Normal);
+            SegUIKit.FadedInk, FontStyles.Normal);
         RectTransform urgent = NewRect("Urgent", panel, layer);
         SegUIKit.Column(urgent, 2f, 0).childAlignment = TextAnchor.UpperRight;
 

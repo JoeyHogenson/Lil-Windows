@@ -214,7 +214,7 @@ MonoBehaviour:
   allowBarksDuringConversations: 0
   skipBarkIfNoValidEntries: 0
   cacheBarkLines: 0
-  conversation: Chico gives food
+  conversation: DC Cellie Convo
   conversationConversant: {fileID: 4628833983982389959}
   conversationActor: {fileID: 0}
   startConversationEntryID: -1

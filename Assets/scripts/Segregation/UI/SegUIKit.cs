@@ -5,18 +5,29 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Helpers for building the segregation UI in code, so the systems work in any scene without hand-built
-/// prefabs. Restyle by changing the colors here, or replace a panel with a hand-built one later.
+/// prefabs. Panels and buttons use the dialogue boxes' look (<see cref="PixelUIStyle"/>: grey 9-sliced pixel
+/// boxes, white text); restyle by changing the colors here or the Resources/PixelUIStyle asset.
 /// Text sticks to ASCII so the default TMP font renders everything.
 /// </summary>
 public static class SegUIKit
 {
-    public static readonly Color Paper = new Color(0.95f, 0.93f, 0.86f);
-    public static readonly Color Ink = new Color(0.12f, 0.12f, 0.14f);
-    public static readonly Color FadedInk = new Color(0.42f, 0.42f, 0.44f);
-    public static readonly Color Warning = new Color(0.7f, 0.12f, 0.1f);
-    public static readonly Color ButtonColor = new Color(0.8f, 0.77f, 0.68f);
-    public static readonly Color SelectedColor = new Color(0.56f, 0.72f, 0.56f);
+    //the dialogue UI's palette: boxes are the Pixel Boxes tinted 50% grey, text is white
+    public static readonly Color Paper = new Color(0.502f, 0.502f, 0.502f);
+    public static readonly Color Ink = Color.white;
+    public static readonly Color FadedInk = new Color(0.8f, 0.8f, 0.82f);
+    public static readonly Color Warning = new Color(1f, 0.58f, 0.52f);
+    public static readonly Color ButtonColor = new Color(0.502f, 0.502f, 0.502f);
+    public static readonly Color SelectedColor = new Color(0.4f, 0.62f, 0.4f);
+    public static readonly Color CardColor = new Color(0.4f, 0.4f, 0.4f);
     public static readonly Color ShadeColor = new Color(0f, 0f, 0f, 0.55f);
+
+    /// <summary>Adds (or restyles) an Image on <paramref name="target"/> as a dialogue-style pixel box.</summary>
+    public static Image Box(GameObject target, PixelBox box, Color tint)
+    {
+        if(!target.TryGetComponent(out Image image)) image = target.AddComponent<Image>();
+        PixelUIStyle.Apply(image, box, tint);
+        return image;
+    }
 
     public static Canvas CreateCanvas(string name, int sortingOrder)
     {
@@ -62,7 +73,7 @@ public static class SegUIKit
     {
         RectTransform rect = Rect(name, parent);
         rect.sizeDelta = size;
-        rect.gameObject.AddComponent<Image>().color = color;
+        Box(rect.gameObject, PixelBox.Panel, color);
         return rect;
     }
 
@@ -124,8 +135,7 @@ public static class SegUIKit
     public static Button Button(Transform parent, string text, Action onClick, float width = -1f, Color? color = null, bool interactable = true)
     {
         RectTransform rect = Rect("Button", parent);
-        Image image = rect.gameObject.AddComponent<Image>();
-        image.color = color ?? ButtonColor;
+        Image image = Box(rect.gameObject, PixelBox.Button, color ?? ButtonColor);
         Button button = rect.gameObject.AddComponent<Button>();
         button.targetGraphic = image;
         button.interactable = interactable;

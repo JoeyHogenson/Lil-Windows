@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 840adb0542a33e746853e0331af50335, type: 3}
+  m_Name: PrisonerRoster
+  m_EditorClassIdentifier: 
+  count: 8
+  playthroughs: 1
+  seed: 0
+  bodies:
+  - {fileID: 919132149155446097, guid: c9d13d43bddc79b4c90064fbb1fd6d34, type: 3}
+  - {fileID: 919132149155446097, guid: 230415a7bf46aae4ca8255ea0c607b51, type: 3}
+  - {fileID: 919132149155446097, guid: d4b441063aa72604ebe0d3fee6e015cf, type: 3}
+  skinTextures:
+  - {fileID: 2800000, guid: 5636f7f6527ef574c93d40d2e417ecae, type: 3}
+  - {fileID: 2800000, guid: d11985a184193e243ae74c1723cb6645, type: 3}
+  - {fileID: 2800000, guid: bd7b3f49ed40fdd43a438671cdfd6d33, type: 3}
+  - {fileID: 2800000, guid: fb5251dc1adf23b499e6b7fc823c3179, type: 3}
+  uniformColors:
+  - {r: 0.93, g: 0.47, b: 0.16, a: 1}
+  - {r: 0.86, g: 0.52, b: 0.24, a: 1}
+  - {r: 0.72, g: 0.66, b: 0.5, a: 1}
+  - {r: 0.55, g: 0.6, b: 0.52, a: 1}
+  targetHeight: 0
+  heightScale: {x: 0.94, y: 1.06}
+  locomotion: {fileID: 9100000, guid: 2bcd568f4cef4e9c90955a636450a03a, type: 2}
+  names:
+  - Marcus
+  - Dante
+  - Ray
+  - Tommy
+  - Luis
+  - Andre
+  - Pete
+  - Jamal
+  - Hector
+  - Gus
+  - Eli
+  - Darnell
+  - Manny
+  - Cole
+  - Victor
+  - Sam
+  - Rudy
+  - Terrell
+  - Joe
+  - Big Mike
+  conversation: Prisoner Small Talk
+  hangouts:
+  - Tables
+  - Table (1)
+  - Table (2)
+  - Table (3)
+  - Phone
+  - Jail TV
+  - Mailboxes
+  - Shelves
+  - Gen Pop Left
+  - Gen Pop right
+  cellNamePrefix: Jail Cell Door
+  scatterRadius: 2.5
+  lingerSeconds: {x: 8, y: 25}
+  walkSpeed: 1.1

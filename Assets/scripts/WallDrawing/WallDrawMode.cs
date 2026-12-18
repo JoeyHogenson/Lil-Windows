@@ -71,7 +71,7 @@ public class WallDrawMode : SegPanel
         toolbar.name = "Draw Toolbar";
         toolbar.anchorMin = toolbar.anchorMax = toolbar.pivot = new Vector2(0.5f, 0f);
         toolbar.anchoredPosition = new Vector2(0f, 28f);
-        toolbar.gameObject.AddComponent<Image>().color = SegUIKit.Paper;
+        SegUIKit.Box(toolbar.gameObject, PixelBox.Panel, SegUIKit.Paper);
         toolbar.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(16, 16, 12, 12);
         ContentSizeFitter fitter = toolbar.gameObject.AddComponent<ContentSizeFitter>();
         fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;

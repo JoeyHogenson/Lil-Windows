@@ -39,8 +39,7 @@ public class SegNoticeUI : MonoBehaviour
         rect.pivot = new Vector2(0.5f, 1f);
         rect.anchoredPosition = new Vector2(0f, -24f);
         rect.sizeDelta = new Vector2(1100f, 70f);
-        Image background = rect.gameObject.AddComponent<Image>();
-        background.color = new Color(0.08f, 0.08f, 0.1f, 0.85f);
+        Image background = SegUIKit.Box(rect.gameObject, PixelBox.Panel, SegUIKit.Paper);
         background.raycastTarget = false;
 
         label = SegUIKit.Label(rect, "", 24f, Color.white, FontStyles.Normal, TextAlignmentOptions.Center);

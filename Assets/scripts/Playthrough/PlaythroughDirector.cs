@@ -288,7 +288,7 @@ public class PlaythroughDirector : MonoBehaviour
         {
             PlayableCharacter character = option.character;
             RectTransform card = SegUIKit.Rect(option.displayName + " Card", row);
-            card.gameObject.AddComponent<UnityEngine.UI.Image>().color = new Color(0.88f, 0.86f, 0.79f);
+            SegUIKit.Box(card.gameObject, PixelBox.Inset, SegUIKit.CardColor);
             SegUIKit.Column(card, 14f, 22);
             SegUIKit.Width(card, cardWidth).GetComponent<UnityEngine.UI.LayoutElement>().minHeight = 300f;
 

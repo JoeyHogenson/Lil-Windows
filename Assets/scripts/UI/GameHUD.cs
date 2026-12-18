@@ -61,14 +61,14 @@ public class GameHUD : MonoBehaviour
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 1f);
         panel.anchoredPosition = new Vector2(-24f, -20f);
         panel.sizeDelta = new Vector2(520f, 0f);
-        //translucent backing keeps it readable over any background (UI Shadow effects do nothing on TMP text)
-        panel.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.45f);
+        //dialogue-box style backing (grey pixel panel) keeps it readable over any background
+        SegUIKit.Box(panel.gameObject, PixelBox.Panel, SegUIKit.Paper);
         VerticalLayoutGroup column = SegUIKit.Column(panel, 4f, 12);
         column.childAlignment = TextAnchor.UpperRight;
         panel.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
         clockLabel = SegUIKit.Label(panel, "", 30f, Color.white, FontStyles.Bold, TextAlignmentOptions.Right);
-        nextLabel = SegUIKit.Label(panel, "", 20f, new Color(0.85f, 0.85f, 0.8f), FontStyles.Normal, TextAlignmentOptions.Right);
+        nextLabel = SegUIKit.Label(panel, "", 20f, SegUIKit.FadedInk, FontStyles.Normal, TextAlignmentOptions.Right);
         urgentColumn = SegUIKit.Rect("Urgent", panel);
         SegUIKit.Column(urgentColumn, 2f, 0).childAlignment = TextAnchor.UpperRight;
     }
