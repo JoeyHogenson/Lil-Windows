@@ -45,21 +45,34 @@ public class PlaythroughDirector : MonoBehaviour
 
     public static PlaythroughDirector Instance { get; private set; }
 
-    [SerializeField] private List<PlaythroughOption> options = new List<PlaythroughOption>
+    [SerializeField] private List<PlaythroughOption> options = DefaultOptions();
+
+    /// <summary>The playthroughs in the Outlines doc's order. Any missing from the serialized list are added at runtime.</summary>
+    private static List<PlaythroughOption> DefaultOptions()
     {
-        new PlaythroughOption
+        return new List<PlaythroughOption>
         {
-            character = PlayableCharacter.DC,
-            displayName = "DC",
-            description = "First time inside. Deaf, new to general population, and sharing a cell with Chico.",
-        },
-        new PlaythroughOption
-        {
-            character = PlayableCharacter.Riley,
-            displayName = "Riley",
-            description = "30 days in segregation. Almost anything can be requested; every answer runs on someone else's clock.",
-        },
-    };
+            new PlaythroughOption
+            {
+                character = PlayableCharacter.Newcomer,
+                displayName = "You",
+                description = "Pulled over on the way to class. Booked, given a number, and handed a manual.",
+                startConversation = "College Playthrough Opening Sequence",
+            },
+            new PlaythroughOption
+            {
+                character = PlayableCharacter.DC,
+                displayName = "DC",
+                description = "First time inside. Deaf, new to general population, and sharing a cell with Chico.",
+            },
+            new PlaythroughOption
+            {
+                character = PlayableCharacter.Riley,
+                displayName = "Riley",
+                description = "30 days in segregation. Almost anything can be requested; every answer runs on someone else's clock.",
+            },
+        };
+    }
 
     [Tooltip("Continue a saved run as the character it was saved with instead of asking again.")]
     [SerializeField] private bool restoreFromSave = true;
@@ -98,6 +111,17 @@ public class PlaythroughDirector : MonoBehaviour
         Current = null;
         if(game == null) game = FindFirstObjectByType<GameController>();
         if(playerLogic == null) playerLogic = FindFirstObjectByType<PlayerLogic>();
+        AddMissingOptions();
+    }
+
+    //a scene saved before a playthrough existed still offers it (at its doc position, with no spawn point)
+    private void AddMissingOptions()
+    {
+        List<PlaythroughOption> defaults = DefaultOptions();
+        for(int i = 0; i < defaults.Count; i++)
+        {
+            if(FindOption(defaults[i].character) == null) options.Insert(Mathf.Min(i, options.Count), defaults[i]);
+        }
     }
 
     IEnumerator Start()

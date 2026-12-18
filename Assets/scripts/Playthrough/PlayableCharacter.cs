@@ -5,6 +5,8 @@ public enum PlayableCharacter
 {
     DC = 0,
     Riley = 1,
+    /// <summary>Playthrough 1 in the Outlines doc: the player as themselves, booked after a traffic stop.</summary>
+    Newcomer = 2,
 }
 
 /// <summary>A set of <see cref="PlayableCharacter"/>s, for content that belongs to more than one playthrough.</summary>
@@ -14,6 +16,7 @@ public enum PlayableCharacterMask
     None = 0,
     DC = 1 << PlayableCharacter.DC,
     Riley = 1 << PlayableCharacter.Riley,
+    Newcomer = 1 << PlayableCharacter.Newcomer,
 }
 
 public static class PlayableCharacterExtensions

@@ -70997,7 +70997,7 @@ MonoBehaviour:
   allowBarksDuringConversations: 0
   skipBarkIfNoValidEntries: 0
   cacheBarkLines: 0
-  conversation: Manual
+  conversation: Lil Windows Manual
   conversationConversant: {fileID: 1110384176}
   conversationActor: {fileID: 1863547450}
   startConversationEntryID: -1
@@ -71324,8 +71324,94 @@ Transform:
   m_Children:
   - {fileID: 257705801}
   - {fileID: 976997874}
+  - {fileID: 1979100002}
+  - {fileID: 1979100004}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1979100001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1979100002}
+  m_Layer: 0
+  m_Name: Newcomer Spawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1979100002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979100001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 619.03, y: 83.2, z: 439.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1132290727}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1979100003
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1979100004}
+  - component: {fileID: 1979100005}
+  m_Layer: 0
+  m_Name: Newcomer Count Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1979100004
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979100003}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 616.3, y: 82.966095, z: 442}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1132290727}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1979100005
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979100003}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.86, y: 16.99, z: 9.59}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1132707889
 GameObject:
   m_ObjectHideFlags: 0
@@ -77076,7 +77162,7 @@ MonoBehaviour:
   allowBarksDuringConversations: 0
   skipBarkIfNoValidEntries: 0
   cacheBarkLines: 0
-  conversation: Reily
+  conversation: Vent Conversation
   conversationConversant: {fileID: 1724611632}
   conversationActor: {fileID: 1863547450}
   startConversationEntryID: -1
@@ -116355,6 +116441,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   options:
+  - character: 2
+    displayName: You
+    description: Pulled over on the way to class. Booked, given a number, and handed
+      a manual.
+    spawnPoint: {fileID: 1979100002}
+    countZone: {fileID: 1979100005}
+    startConversation: College Playthrough Opening Sequence
   - character: 0
     displayName: DC
     description: First time inside. Deaf, new to general population, and sharing
@@ -117767,7 +117860,7 @@ MonoBehaviour:
   allowBarksDuringConversations: 0
   skipBarkIfNoValidEntries: 0
   cacheBarkLines: 0
-  conversation: Manual
+  conversation: Lil Windows Manual
   conversationConversant: {fileID: 2103901927}
   conversationActor: {fileID: 1863547450}
   startConversationEntryID: -1
@@ -119269,7 +119362,7 @@ MonoBehaviour:
   allowBarksDuringConversations: 0
   skipBarkIfNoValidEntries: 0
   cacheBarkLines: 0
-  conversation: "Lil' Windows \uFFFD Prisoner Manual (PT1 Overlay)"
+  conversation: Lil Windows Manual
   conversationConversant: {fileID: 2136133013}
   conversationActor: {fileID: 1863547450}
   startConversationEntryID: -1

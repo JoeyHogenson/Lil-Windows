@@ -12,7 +12,10 @@ using UnityEngine.UI;
 /// - Lua clock: Variable["weekday"] ("Sunday".."Saturday"), ["hour"] (6-22) and ["day"], for conversation
 ///   conditions (DC Cellie Convo branches on them).
 /// - DC: Time Script messages (doc "Time Script 9.15", revised), and the first mail-call scene on the first Mail.
-/// - Riley: the intake (Martinez + PREA notice + segregation notice) on day 1, then the vent etching.
+/// - DC: from day 2, the chow-line run-in with Marcus after the noon count (once Chico has been met).
+/// - Riley: the intake (Martinez + PREA notice + segregation notice) on day 1, then the vent etching, then the
+///   voices through the vent (truth or dare).
+/// - Newcomer (playthrough 1): the booking opening is started by PlaythroughDirector; this adds the handbook prompt.
 /// Beats only start when no other conversation is running.
 /// </summary>
 public class StoryRuntime : MonoBehaviour
@@ -20,9 +23,16 @@ public class StoryRuntime : MonoBehaviour
     public const string RileyIntake = "Riley Intake";
     public const string RileyEtching = "Riley Vent Etching";
     public const string DcFirstMail = "DC First Mail";
+    public const string RileyVent = "Vent Conversation";
+    public const string DcChowLine = "Chow Line Dialogue";
+    public const string NewcomerOpening = "College Playthrough Opening Sequence";
 
     [Tooltip("Real seconds after the intake ends before Riley notices the vent etching.")]
     public float etchingDelay = 45f;
+    [Tooltip("Real seconds after the etching before the voices through the vent start.")]
+    public float ventDelay = 40f;
+    [Tooltip("In-game hours (24h) when DC's chow-line scene can start, from day 2.")]
+    public Vector2 chowHours = new Vector2(12.25f, 14f);
     [Tooltip("Real seconds a time message stays up.")]
     public float messageSeconds = 7f;
 
@@ -132,9 +142,18 @@ public class StoryRuntime : MonoBehaviour
 
     private void OnConversationEnded(Transform actor)
     {
-        if(DialogueManager.lastConversationEnded == RileyIntake && !LuaBool("rileyEtchingSeen"))
+        string ended = DialogueManager.lastConversationEnded;
+        if(ended == RileyIntake && !LuaBool("rileyEtchingSeen"))
         {
             StartCoroutine(After(etchingDelay, () => Queue(RileyEtching)));
+        }
+        else if(ended == RileyEtching && !LuaBool("ventTalked"))
+        {
+            StartCoroutine(After(ventDelay, () => { if(!LuaBool("ventTalked")) Queue(RileyVent); }));
+        }
+        else if(ended == NewcomerOpening)
+        {
+            ShowMessage("There is a handbook on the bunk.");
         }
     }
 
@@ -149,6 +168,14 @@ public class StoryRuntime : MonoBehaviour
             {
                 eveningShownForDay = game.dayCount;
                 if(EveningMessages.TryGetValue(game.GetDayOfWeek(), out string message)) ShowMessage(message);
+            }
+            if(character == PlayableCharacter.DC && game.IsDayStarted && game.dayCount >= 2
+                && game.CurrentHour >= chowHours.x && game.CurrentHour < chowHours.y
+                && LuaBool("metChico") && !LuaBool("chowLineDone") && !game.isLockdown)
+            {
+                //the conversation's first line sets chowLineDone; this keeps it from queueing twice meanwhile
+                DialogueLua.SetVariable("chowLineDone", true);
+                Queue(DcChowLine);
             }
             if(pendingConversations.Count > 0 && DialogueManager.hasInstance && !DialogueManager.isConversationActive
                 && !PlaythroughDirector.IsChoosing)

@@ -387,6 +387,28 @@ MonoBehaviour:
     spritePortrait: {fileID: 0}
     alternatePortraits: []
     spritePortraits: []
+  - id: 19
+    fields:
+    - title: Name
+      value: Marcus
+      type: 0
+      typeString: 
+    - title: Pictures
+      value: '[]'
+      type: 3
+      typeString: CustomFieldType_Files
+    - title: Description
+      value: Gen-pop prisoner, 9 years in. Recruits new arrivals (Chow Line Dialogue).
+      type: 0
+      typeString: CustomFieldType_Text
+    - title: IsPlayer
+      value: False
+      type: 2
+      typeString: CustomFieldType_Boolean
+    portrait: {fileID: 0}
+    spritePortrait: {fileID: 0}
+    alternatePortraits: []
+    spritePortraits: []
   items:
   - id: 1
     fields:
@@ -890,6 +912,76 @@ MonoBehaviour:
       typeString: CustomFieldType_Boolean
     - title: Description
       value: Set by GameController.BookBanEvent.
+      type: 0
+      typeString: 
+  - id: 17
+    fields:
+    - title: Name
+      value: chowLineDone
+      type: 0
+      typeString: 
+    - title: Initial Value
+      value: False
+      type: 2
+      typeString: CustomFieldType_Boolean
+    - title: Description
+      value: DC chow-line scene with Marcus has started (set by StoryRuntime and the conversation).
+      type: 0
+      typeString: 
+  - id: 18
+    fields:
+    - title: Name
+      value: ventTalked
+      type: 0
+      typeString: 
+    - title: Initial Value
+      value: False
+      type: 2
+      typeString: CustomFieldType_Boolean
+    - title: Description
+      value: Riley has talked with the voices through the vent.
+      type: 0
+      typeString: 
+  - id: 19
+    fields:
+    - title: Name
+      value: ventDare
+      type: 0
+      typeString: 
+    - title: Initial Value
+      value: False
+      type: 2
+      typeString: CustomFieldType_Boolean
+    - title: Description
+      value: Riley accepted the vent dare (look into the law library / DOC policy 808.19).
+      type: 0
+      typeString: 
+  - id: 20
+    fields:
+    - title: Name
+      value: newcomerBooked
+      type: 0
+      typeString: 
+    - title: Initial Value
+      value: False
+      type: 2
+      typeString: CustomFieldType_Boolean
+    - title: Description
+      value: Playthrough 1 booking opening finished.
+      type: 0
+      typeString: 
+  - id: 21
+    fields:
+    - title: Name
+      value: playthrough
+      type: 0
+      typeString: 
+    - title: Initial Value
+      value: 
+      type: 0
+      typeString: CustomFieldType_Text
+    - title: Description
+      value: 'Set at runtime by PlaythroughDirector: "Newcomer", "DC" or "Riley".'
       type: 0
       typeString: 
   conversations:
@@ -2350,11 +2442,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -2362,9 +2454,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "The judge's bench warrant set bail at [var=250]. \n\nYou have 340
-          in your checking account.\n\nYou have 0 in savings.\n\nRent is due Friday.\n\nYou
-          can make one call."
+        value: "The judge's bench warrant set bail at 250. \n\nYou have 340 in your checking account.\n\nYou have 0 in savings.\n\nRent is due Friday.\n\nYou can make one call."
         type: 0
         typeString: 
       - title: Sequence
@@ -2382,7 +2472,13 @@ MonoBehaviour:
       delaySimStatus: 0
       falseConditionAction: Block
       conditionPriority: 2
-      outgoingLinks: []
+      outgoingLinks:
+      - originConversationID: 14
+        originDialogueID: 2
+        destinationConversationID: 14
+        destinationDialogueID: 29
+        isConnector: 0
+        priority: 2
       conditionsString: 
       userScript: 
       onExecute:
@@ -2595,11 +2691,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -2607,19 +2703,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: 'Monday. Your alarm goes off at 6:12. You set it for 6:10
-
-          but
-          you always hit snooze once. You have [var=340] in your
-
-          checking
-          account. You know this without looking. Rent is
-
-          due on the first,
-          which is Friday. You''ve already done the
-
-          math: [var=340] minus
-          [var=310] leaves thirty dollars for the week.'
+        value: "Monday. Your alarm goes off at 6:12. You set it for 6:10\nbut you always hit snooze once. You have 340 in your\nchecking account. You know this without looking. Rent is\ndue on the first, which is Friday. You've already done the\nmath: 340 minus 310 leaves thirty dollars for the week."
         type: 0
         typeString: 
       - title: Sequence
@@ -3664,7 +3748,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -3672,12 +3756,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: 'The registration is
-
-          in the glove box. You''ve looked for
-          it twice before. It''s there. You find it on the first try this time. You
-          hand them over. The officer walks back to the patrol car. You check the
-          time on your phone.'
+        value: "The registration is\nin the glove box. You've looked for it twice before. It's there. You find it on the first try this time. You hand them over. The officer walks back to the patrol car. You check the time on your phone."
         type: 0
         typeString: 
       - title: Sequence
@@ -3695,7 +3774,7 @@ MonoBehaviour:
       - originConversationID: 14
         originDialogueID: 27
         destinationConversationID: 14
-        destinationDialogueID: 28
+        destinationDialogueID: 17
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -3716,7 +3795,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Description
-        value: 
+        value: 'Unused: Twine import leftover ("534.0"). Unlinked.'
         type: 0
         typeString: 
       - title: Actor
@@ -3724,7 +3803,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -3732,7 +3811,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: 8:54.
+        value: 
         type: 0
         typeString: 
       - title: Sequence
@@ -3762,6 +3841,55 @@ MonoBehaviour:
         serializedVersion: 2
         x: 899.9159
         y: 723.20056
+        width: 160
+        height: 30
+    - id: 29
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: 
+      - title: Description
+        value: 'Bridge to the cell (playthrough 1). The phone call (conversation "phonecall") is a broken Twine import and is not linked yet.'
+        type: 0
+        typeString: 
+      - title: Actor
+        value: '-1'
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: 
+      - title: Dialogue Text
+        value: "The call will have to wait.\n\nThey walk you to a cell. The door closes behind you.\n\nThere is a handbook on the bunk."
+        type: 0
+        typeString: 
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: 
+      conversationID: 14
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks: []
+      conditionsString: 
+      userScript: 'Variable["newcomerBooked"] = true; SetQuestState("Look at Manual", "active"); LilShadow()'
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 1079
+        y: 723
         width: 160
         height: 30
     entryGroups: []
@@ -3944,11 +4072,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -3956,27 +4084,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "PRISONER FUNDS \uFFFD 4.01\n\nAll prisoner funds are maintained by
-          the State by \nmeans of computerized accounting. Funds may be \nreceived
-          through the U.S. mail at any time. Funds \nmay also be deposited at the
-          facility by immediate \nfamily members Monday through Friday, 8:00 a.m.
-          \nto 4:00 p.m.\n\nCOMMISSARY \uFFFD 4.03\n\nYou must have sufficient funds
-          in your account on \nthe day you order commissary. The money will be \ndeducted
-          the same day.\n\nCommissary purchase limit for Phase I prisoners \nis [var=25].00
-          per week.\n\nPhase I prisoners include: newly remanded prisoners, \npretrial
-          detainees, and those serving less than \none year.\n\nINDIGENT ORDERS \uFFFD
-          4.04\n\nAn indigent prisoner is one who has less than [var=20].00 \npresently
-          available on their account and who has had \nno more than [var=50].00 in
-          their account during the \npreceding 30 days. Indigent status is determined
-          by \ncomputer and will be reflected on your prisoner \naccount statement.\n\nIndigent
-          orders for five envelopes per week, writing \npaper, pencil, toothpaste,
-          toothbrush, cup, comb, \nshampoo, and soap are to be filled at the same
-          time \non the Indigent Commissary Form.\n\nYou do the math on the indigent
-          section. \nLess than [var=20] available. No more than [var=50] in \nthe
-          last 30 days.\nYou're not sure what's in your account right now. \nYou're
-          not sure how to find out.\nThere's a form for the indigent supplies. \nYou'd
-          need to submit a cop-out to get it.\nA cop-out requires a form you also
-          don't have yet.\n\n\n---"
+        value: "PRISONER FUNDS - 4.01\n\nAll prisoner funds are maintained by the State by \nmeans of computerized accounting. Funds may be \nreceived through the U.S. mail at any time. Funds \nmay also be deposited at the facility by immediate \nfamily members Monday through Friday, 8:00 a.m. \nto 4:00 p.m.\n\nCOMMISSARY - 4.03\n\nYou must have sufficient funds in your account on \nthe day you order commissary. The money will be \ndeducted the same day.\n\nCommissary purchase limit for Phase I prisoners \nis 25.00 per week.\n\nPhase I prisoners include: newly remanded prisoners, \npretrial detainees, and those serving less than \none year.\n\nINDIGENT ORDERS - 4.04\n\nAn indigent prisoner is one who has less than 20.00 \npresently available on their account and who has had \nno more than 50.00 in their account during the \npreceding 30 days. Indigent status is determined by \ncomputer and will be reflected on your prisoner \naccount statement.\n\nIndigent orders for five envelopes per week, writing \npaper, pencil, toothpaste, toothbrush, cup, comb, \nshampoo, and soap are to be filled at the same time \non the Indigent Commissary Form.\n\nYou do the math on the indigent section. \nLess than 20 available. No more than 50 in \nthe last 30 days.\nYou're not sure what's in your account right now. \nYou're not sure how to find out.\nThere's a form for the indigent supplies. \nYou'd need to submit a cop-out to get it.\nA cop-out requires a form you also don't have yet.\n\n\n---"
         type: 0
         typeString: 
       - title: Sequence
@@ -3991,6 +4099,18 @@ MonoBehaviour:
       falseConditionAction: Block
       conditionPriority: 2
       outgoingLinks:
+      - originConversationID: 15
+        originDialogueID: 4
+        destinationConversationID: 15
+        destinationDialogueID: 55
+        isConnector: 0
+        priority: 2
+      - originConversationID: 15
+        originDialogueID: 4
+        destinationConversationID: 15
+        destinationDialogueID: 56
+        isConnector: 0
+        priority: 2
       - originConversationID: 15
         originDialogueID: 4
         destinationConversationID: 15
@@ -4025,11 +4145,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -4037,9 +4157,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "COUNT TIMES \uFFFD 13.01 Count is conducted multiple times daily
-          at the times \nposted in your living area. During count, all prisoners
-          in their living area will \nbe by their bunk."
+        value: "COUNT TIMES - 13.01 Count is conducted multiple times daily at the times \nposted in your living area. During count, all prisoners in their living area will \nbe by their bunk."
         type: 0
         typeString: 
       - title: Sequence
@@ -4082,11 +4200,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -4094,10 +4212,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "LAW LIBRARY \uFFFD 9.01 The Law Library provides assistance to prisoners
-          in \nresearch and preparation of legal work. The Law \nLibrarian assists
-          prisoners in requesting materials \uFFFD \nthey do not do the legal work
-          for you."
+        value: "LAW LIBRARY - 9.01 The Law Library provides assistance to prisoners in \nresearch and preparation of legal work. The Law \nLibrarian assists prisoners in requesting materials - \nthey do not do the legal work for you."
         type: 0
         typeString: 
       - title: Sequence
@@ -4140,11 +4255,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -4152,18 +4267,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "GENERAL MAIL \uFFFD 3.01\n\nPrisoners are responsible for their own
-          postage costs.\n\nYou may not receive postage stamps in the mail. \nStamps
-          must be purchased through commissary.\n\nOutgoing mail must be addressed
-          as follows:\n\n[Your name as booked]\nFairbanks Correctional Center\n1931
-          Eagan Ave.\nFairbanks, AK 99701\n\nMail with any other return address will
-          be sent back \nto you and will not be mailed out of the institution.\n\nThe
-          institution will, at its expense, provide postage \nfor up to five pieces
-          of mail per week for any \nprisoner determined to be indigent.\n\nDO NOT
-          SEAL OUTGOING MAIL.\n\nYou'd need a stamp to send anything.\nStamps come
-          from commissary.\nCommissary requires money.\nOr you qualify as indigent
-          and submit a form.\nWhich requires a cop-out.\nWhich requires a form.\n\nYou
-          close that loop in your head and leave it there.\n\n---"
+        value: "GENERAL MAIL - 3.01\n\nPrisoners are responsible for their own postage costs.\n\nYou may not receive postage stamps in the mail. \nStamps must be purchased through commissary.\n\nOutgoing mail must be addressed as follows:\n\n[Your name as booked]\nFairbanks Correctional Center\n1931 Eagan Ave.\nFairbanks, AK 99701\n\nMail with any other return address will be sent back \nto you and will not be mailed out of the institution.\n\nThe institution will, at its expense, provide postage \nfor up to five pieces of mail per week for any \nprisoner determined to be indigent.\n\nDO NOT SEAL OUTGOING MAIL.\n\nYou'd need a stamp to send anything.\nStamps come from commissary.\nCommissary requires money.\nOr you qualify as indigent and submit a form.\nWhich requires a cop-out.\nWhich requires a form.\n\nYou close that loop in your head and leave it there.\n\n---"
         type: 0
         typeString: 
       - title: Sequence
@@ -4178,6 +4282,12 @@ MonoBehaviour:
       falseConditionAction: Block
       conditionPriority: 2
       outgoingLinks:
+      - originConversationID: 15
+        originDialogueID: 7
+        destinationConversationID: 15
+        destinationDialogueID: 58
+        isConnector: 0
+        priority: 2
       - originConversationID: 15
         originDialogueID: 7
         destinationConversationID: 15
@@ -4212,11 +4322,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -4224,9 +4334,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "TELEPHONES \uFFFD 6.01 Telephone service at this facility is operated
-          by \nSecurus, Inc., a private contractor. It is not \naffiliated with any
-          local or long distance providers \nin Alaska."
+        value: "TELEPHONES - 6.01 Telephone service at this facility is operated by \nSecurus, Inc., a private contractor. It is not \naffiliated with any local or long distance providers \nin Alaska."
         type: 0
         typeString: 
       - title: Sequence
@@ -4269,11 +4377,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -4281,11 +4389,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "There is a handbook on the bunk. \nFAIRBANKS CORRECTIONAL CENTER
-          \uFFFD PRISONER HANDBOOK.\nUpdated January 2014.\n\nOn the inside cover,
-          a stamp in red ink:\n\n<div class=\"stamp\">OFFENDER #: 00001</div>\n\nThat's
-          you now. You already know it without thinking.\nThat's new.\n\nYou flip
-          to the table of contents.\n\n---"
+        value: "There is a handbook on the bunk. \nFAIRBANKS CORRECTIONAL CENTER - PRISONER HANDBOOK.\nUpdated January 2014.\n\nOn the inside cover, a stamp in red ink:\n\n<color=#c0392b>OFFENDER #: 00001</color>\n\nThat's you now. You already know it without thinking.\nThat's new.\n\nYou flip to the table of contents.\n\n---"
         type: 0
         typeString: 
       - title: Sequence
@@ -4343,7 +4447,7 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: SetQuestState("Look at Manual", "success")
+      userScript: 'SetQuestState("Look at Manual", "success")'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -4364,11 +4468,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -4376,8 +4480,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "REQUEST FOR INTERVIEW \uFFFD 10.01 Requests for Interview (also called
-          cop-outs) are used \nto communicate with all staff."
+        value: "REQUEST FOR INTERVIEW - 10.01 Requests for Interview (also called cop-outs) are used \nto communicate with all staff."
         type: 0
         typeString: 
       - title: Sequence
@@ -5751,11 +5854,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -5763,9 +5866,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "To access the Law Library, sign up on the Law Library \nlist in your
-          living area. Staff collect the list \nnightly. You must request access
-          daily \uFFFD no one will \nbe automatically called."
+        value: "To access the Law Library, sign up on the Law Library \nlist in your living area. Staff collect the list \nnightly. You must request access daily - no one will \nbe automatically called."
         type: 0
         typeString: 
       - title: Sequence
@@ -5865,11 +5966,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -5877,9 +5978,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "A \nprisoner providing such assistance may not charge or \nreceive
-          payment of any kind. LEGAL COPIES \uFFFD 9.02 Legal copies cost 15 cents
-          per page."
+        value: "A \nprisoner providing such assistance may not charge or \nreceive payment of any kind. LEGAL COPIES - 9.02 Legal copies cost 15 cents per page."
         type: 0
         typeString: 
       - title: Sequence
@@ -5979,11 +6078,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -5991,9 +6090,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "You'd have to sign up on a list today to get in \ntomorrow. You don't
-          know where the list is yet. One hour. That's what you get. You file this
-          away. You might need it. ---"
+        value: "You'd have to sign up on a list today to get in \ntomorrow. You don't know where the list is yet. One hour. That's what you get. You file this away. You might need it. ---"
         type: 0
         typeString: 
       - title: Sequence
@@ -6008,6 +6105,12 @@ MonoBehaviour:
       falseConditionAction: 
       conditionPriority: 2
       outgoingLinks:
+      - originConversationID: 15
+        originDialogueID: 42
+        destinationConversationID: 15
+        destinationDialogueID: 57
+        isConnector: 0
+        priority: 2
       - originConversationID: 15
         originDialogueID: 42
         destinationConversationID: 15
@@ -6271,11 +6374,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -6283,8 +6386,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "You don't know if they know you're here yet. Your PIN is on a slip
-          of paper somewhere in your \nintake paperwork. You need to find that. ---"
+        value: "You don't know if they know you're here yet. Your PIN is on a slip of paper somewhere in your \nintake paperwork. You need to find that. ---"
         type: 0
         typeString: 
       - title: Sequence
@@ -6299,6 +6401,12 @@ MonoBehaviour:
       falseConditionAction: 
       conditionPriority: 2
       outgoingLinks:
+      - originConversationID: 15
+        originDialogueID: 47
+        destinationConversationID: 15
+        destinationDialogueID: 59
+        isConnector: 0
+        priority: 2
       - originConversationID: 15
         originDialogueID: 47
         destinationConversationID: 15
@@ -6559,11 +6667,11 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -6571,10 +6679,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "Requests for Interview are required for the following:\n\uFFFD Law
-          Library access\n\uFFFD Scheduled visitation\n\uFFFD Medical and dental
-          services  \n\uFFFD Indigent supply orders\n\uFFFD Commissary special requests\n\uFFFD
-          Classification questions"
+        value: "Requests for Interview are required for the following:\n- Law Library access\n- Scheduled visitation\n- Medical and dental services  \n- Indigent supply orders\n- Commissary special requests\n- Classification questions"
         type: 0
         typeString: 
       - title: Sequence
@@ -6722,6 +6827,311 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 600
+        y: 652
+        width: 160
+        height: 30
+    - id: 55
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: 
+      - title: Description
+        value: 
+        type: 0
+        typeString: 
+      - title: Actor
+        value: '-1'
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: 
+      - title: Dialogue Text
+        value: "Someone has written in the margin, in pencil:\n\"If your money is low, find me. I can trade.\""
+        type: 0
+        typeString: 
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: 
+      conversationID: 15
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 15
+        originDialogueID: 55
+        destinationConversationID: 15
+        destinationDialogueID: 15
+        isConnector: 0
+        priority: 2
+      - originConversationID: 15
+        originDialogueID: 55
+        destinationConversationID: 15
+        destinationDialogueID: 16
+        isConnector: 0
+        priority: 2
+      conditionsString: 'Variable["playthrough"] == "DC"'
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 780
+        y: 652
+        width: 160
+        height: 30
+    - id: 56
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: 
+      - title: Description
+        value: 
+        type: 0
+        typeString: 
+      - title: Actor
+        value: '-1'
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: 
+      - title: Dialogue Text
+        value: "A typed insert is stapled over the page:\nPROTECTIVE/SOLITARY HOUSING\nCOMMISSARY: Hygiene items only.\nPROPERTY: No personal property permitted.\n\nFolded behind it, an INSTITUTIONAL TRUST ACCOUNT STATEMENT for Riley Thompson, ID 91811, Protective Housing Unit B.\nCurrent Balance: $48.75\nSupplemental Commissary Status: Available under Protective Housing classification."
+        type: 0
+        typeString: 
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: 
+      conversationID: 15
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 15
+        originDialogueID: 56
+        destinationConversationID: 15
+        destinationDialogueID: 15
+        isConnector: 0
+        priority: 2
+      - originConversationID: 15
+        originDialogueID: 56
+        destinationConversationID: 15
+        destinationDialogueID: 16
+        isConnector: 0
+        priority: 2
+      conditionsString: 'Variable["playthrough"] == "Riley"'
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 960
+        y: 652
+        width: 160
+        height: 30
+    - id: 57
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: 
+      - title: Description
+        value: 
+        type: 0
+        typeString: 
+      - title: Actor
+        value: '-1'
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: 
+      - title: Dialogue Text
+        value: "In the margin, in pencil:\n\"Your periodic account statement is mandated by Alaska Administrative Code.\""
+        type: 0
+        typeString: 
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: 
+      conversationID: 15
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 15
+        originDialogueID: 57
+        destinationConversationID: 15
+        destinationDialogueID: 19
+        isConnector: 0
+        priority: 2
+      - originConversationID: 15
+        originDialogueID: 57
+        destinationConversationID: 15
+        destinationDialogueID: 20
+        isConnector: 0
+        priority: 2
+      conditionsString: 'Variable["playthrough"] == "DC"'
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 1140
+        y: 652
+        width: 160
+        height: 30
+    - id: 58
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: 
+      - title: Description
+        value: 
+        type: 0
+        typeString: 
+      - title: Actor
+        value: '-1'
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: 
+      - title: Dialogue Text
+        value: "In the margin, in pencil:\n\"Around the first of every month you should get a periodic account statement. You have 30 days to challenge it.\"\nAnd below it: \"Stamped envelopes are in education.\""
+        type: 0
+        typeString: 
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: 
+      conversationID: 15
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 15
+        originDialogueID: 58
+        destinationConversationID: 15
+        destinationDialogueID: 21
+        isConnector: 0
+        priority: 2
+      - originConversationID: 15
+        originDialogueID: 58
+        destinationConversationID: 15
+        destinationDialogueID: 22
+        isConnector: 0
+        priority: 2
+      conditionsString: 'Variable["playthrough"] == "DC"'
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 1320
+        y: 652
+        width: 160
+        height: 30
+    - id: 59
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: 
+      - title: Description
+        value: 
+        type: 0
+        typeString: 
+      - title: Actor
+        value: '-1'
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: 
+      - title: Dialogue Text
+        value: "A typed insert is stapled over the page:\nPHONE: No personal calls for 15 days.\nVISITS: No changes."
+        type: 0
+        typeString: 
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: 
+      conversationID: 15
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 15
+        originDialogueID: 59
+        destinationConversationID: 15
+        destinationDialogueID: 23
+        isConnector: 0
+        priority: 2
+      - originConversationID: 15
+        originDialogueID: 59
+        destinationConversationID: 15
+        destinationDialogueID: 24
+        isConnector: 0
+        priority: 2
+      conditionsString: 'Variable["playthrough"] == "Riley"'
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 1500
         y: 652
         width: 160
         height: 30
@@ -21794,7 +22204,7 @@ MonoBehaviour:
       type: 0
       typeString: 
     - title: Description
-      value: 
+      value: 'DC, day 2+: started by StoryRuntime after the noon count once Chico has been met.'
       type: 0
       typeString: 
     - title: Actor
@@ -21802,7 +22212,7 @@ MonoBehaviour:
       type: 5
       typeString: CustomFieldType_Actor
     - title: Conversant
-      value: -1
+      value: 19
       type: 5
       typeString: CustomFieldType_Actor
     overrideSettings:
@@ -21899,7 +22309,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: '-1'
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -21911,9 +22321,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: '*You get bumbed from behind, clearly not an accident*
-
-'
+        value: 'Someone bumps you from behind in the chow line. It isn''t an accident.'
         type: 0
         typeString: 
       - title: Sequence
@@ -21935,7 +22343,7 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: 
+      userScript: 'Variable["chowLineDone"] = true'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -21956,7 +22364,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -22027,7 +22435,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22035,7 +22443,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Yeah, just got here
+        value: Yeah, just got here.
         type: 0
         typeString: 
       - title: Sequence
@@ -22082,7 +22490,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22137,7 +22545,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22145,7 +22553,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Do nothing, keep your eyes forward.
+        value: (Do nothing. Keep your eyes forward.)
         type: 0
         typeString: 
       - title: Sequence
@@ -22188,7 +22596,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -22200,12 +22608,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: '*You can smell the old clothe s and sweat from here
-
-          That''s
-          what I thought. You were the one talking with Chico
-
-'
+        value: "(You can smell old clothes and sweat from here.)\nThat's what I thought. You're the one who was talking with Chico."
         type: 0
         typeString: 
       - title: Sequence
@@ -22248,7 +22651,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -22260,9 +22663,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Chico's not a bad guy, b ut he's soft. Reading books, and talking
-          about one another. That's not how it works in here. You're going to need
-          friends to understand how it really works in here. Chico can't do that.
+        value: 'Chico''s not a bad guy, but he''s soft. Reading books, talking about one another. That''s not how it works in here. You''re going to need friends who understand how it really works in here. Chico can''t do that.'
         type: 0
         typeString: 
       - title: Sequence
@@ -22321,7 +22722,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22376,7 +22777,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22384,7 +22785,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: I think I'm doing okay
+        value: 'I think I''m doing okay.'
         type: 0
         typeString: 
       - title: Sequence
@@ -22431,7 +22832,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22488,7 +22889,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -22500,8 +22901,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: 'his eyes narrow. Because I like to know whos the soft one. You look
-          like you haven''t figured out being nice gets you marked. '
+        value: "(His eyes narrow.)\nBecause I like to know who the soft ones are. You look like you haven't figured out that being nice gets you marked."
         type: 0
         typeString: 
       - title: Sequence
@@ -22544,7 +22944,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -22556,9 +22956,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: '*THe line movces forward slightly, but he doesnt move. Chico is teaching
-          you all the new lessons, new blood. You survive by being scary enough that
-          people leave you alone. '
+        value: "(The line moves forward, but he doesn't.)\nChico is teaching you all the wrong lessons, new blood. You survive by being scary enough that people leave you alone."
         type: 0
         typeString: 
       - title: Sequence
@@ -22617,7 +23015,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22625,8 +23023,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "Back away, step into the line ahead. Find a quiet place to eat aone.
-          \n"
+        value: (Step away into the line ahead. Find a quiet place to eat alone.)
         type: 0
         typeString: 
       - title: Sequence
@@ -22673,7 +23070,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22681,7 +23078,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Hold your ground
+        value: (Hold your ground.)
         type: 0
         typeString: 
       - title: Sequence
@@ -22728,7 +23125,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22736,7 +23133,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Call for a guard.
+        value: (Look for a guard.)
         type: 0
         typeString: 
       - title: Sequence
@@ -22779,7 +23176,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -22791,9 +23188,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: He watches you for a moment, something like disappointment crossing
-          his face. Wise. He says, clapping you on the back. Stay invisible, don't
-          trust the one's that tell you to feel something.
+        value: "(He watches you for a moment, something like disappointment crossing his face.)\nWise. (He claps you on the back.) Stay invisible. Don't trust the ones who tell you to feel something."
         type: 0
         typeString: 
       - title: Sequence
@@ -22840,7 +23235,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -22848,7 +23243,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Go sit alone and think about this.
+        value: (Go sit alone and think about this.)
         type: 0
         typeString: 
       - title: Sequence
@@ -22885,7 +23280,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -22897,8 +23292,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: 'Name''s Marcus. Been in here 9 years. Been in here long enough to
-          know that CHico thinks the world is something that its not. '
+        value: 'Name''s Marcus. Been in here nine years. Long enough to know Chico thinks the world is something it''s not.'
         type: 0
         typeString: 
       - title: Sequence
@@ -22941,7 +23335,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -22953,8 +23347,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: 'I''m ofvfering you something,  a chance to run with people who matter,
-          people that don''t get pushed around. '
+        value: 'I''m offering you something. A chance to run with people who matter. People who don''t get pushed around.'
         type: 0
         typeString: 
       - title: Sequence
@@ -23013,7 +23406,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -23021,7 +23414,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: That sounds like trouble
+        value: That sounds like trouble.
         type: 0
         typeString: 
       - title: Sequence
@@ -23068,7 +23461,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -23090,7 +23483,13 @@ MonoBehaviour:
       delaySimStatus: 0
       falseConditionAction: Block
       conditionPriority: 2
-      outgoingLinks: []
+      outgoingLinks:
+      - originConversationID: 19
+        originDialogueID: 22
+        destinationConversationID: 19
+        destinationDialogueID: 26
+        isConnector: 0
+        priority: 2
       conditionsString: 
       userScript: 
       onExecute:
@@ -23117,7 +23516,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -23125,7 +23524,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Thanks, but I'm good.
+        value: 'Thanks, but I''m good.'
         type: 0
         typeString: 
       - title: Sequence
@@ -23168,7 +23567,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -23180,9 +23579,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: You're eating scraps and keeping your head down, thats not doing okay.
-          Thats fine, if you want to midn your business, jsut know when things get
-          harder, and they will, remember this conversation.
+        value: 'You''re eating scraps and keeping your head down. That''s not doing okay. That''s fine, if you want to mind your business. Just know when things get harder, and they will, remember this conversation.'
         type: 0
         typeString: 
       - title: Sequence
@@ -23225,7 +23622,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -23237,9 +23634,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Smart, IO like that, right now, nothing. But new people are useful.
-          You might need someone watching your back who understand leverage. Think
-          about it. I'm always around.
+        value: 'Smart. I like that. Right now? Nothing. But new people are useful. You might need someone watching your back who understands leverage. Think about it. I''m always around.'
         type: 0
         typeString: 
       - title: Sequence
@@ -23292,7 +23687,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -23300,7 +23695,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Ths rattles you. Go sti alone.
+        value: (This rattles you. Go sit alone.)
         type: 0
         typeString: 
       - title: Sequence
@@ -23347,7 +23742,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -23355,9 +23750,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: 'Find Chico and tell him about it
-
-'
+        value: (Find Chico and tell him about it.)
         type: 0
         typeString: 
       - title: Sequence
@@ -23404,7 +23797,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -23412,7 +23805,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: 'Find a quiet place to eat aone. '
+        value: (Find a quiet place to eat alone.)
         type: 0
         typeString: 
       - title: Sequence
@@ -23449,7 +23842,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: -1
+        value: 19
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -23461,8 +23854,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Remember there are people who see you as a problema nd people who
-          see you as useful.
+        value: 'Remember: there are people who see you as a problem, and people who see you as useful.'
         type: 0
         typeString: 
       - title: Sequence
@@ -44915,7 +45307,7 @@ MonoBehaviour:
       type: 0
       typeString: 
     - title: Description
-      value: 
+      value: 'Riley: voices through the vent (McKenzie''s truth or dare). Started by StoryRuntime after the vent etching; also on using the solitary cell.'
       type: 0
       typeString: 
     - title: Actor
@@ -45012,7 +45404,7 @@ MonoBehaviour:
     - id: 1
       fields:
       - title: Title
-        value: ' Join in the vent conversation.'
+        value: " Join in the vent conversation."
         type: 0
         typeString: 
       - title: Description
@@ -45032,7 +45424,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Let's play truth or dare, i'll start.
+        value: 'Let''s play truth or dare, I''ll start.'
         type: 0
         typeString: 
       - title: Sequence
@@ -45060,7 +45452,7 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: 
+      userScript: LilWindow()
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -45206,11 +45598,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: 'Accepted, cool.
-
-
-          Let me know when you learn about Alaska
-          DOC Policy 808.19'
+        value: "Accepted, cool.\n\nLet me know when you learn about Alaska DOC Policy 808.19"
         type: 0
         typeString: 
       - title: Sequence
@@ -45226,7 +45614,7 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: 
+      userScript: 'Variable["ventDare"] = true'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -45404,7 +45792,7 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: 
+      userScript: 'Variable["ventDare"] = true'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -45542,7 +45930,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Who kncocks? Is it you?
+        value: Who knocks? Is it you?
         type: 0
         typeString: 
       - title: Sequence
@@ -45653,7 +46041,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: C'mon, you have to had done something...
+        value: 'C''mon, you had to have done something...'
         type: 0
         typeString: 
       - title: Sequence
@@ -45870,7 +46258,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: What'd you do get in here?
+        value: 'What''d you do to get in here?'
         type: 0
         typeString: 
       - title: Sequence
@@ -45994,9 +46382,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "Yeah, me too. Sometimes I miss the noise. The normal kind.  Now it\u2019s
-          just me, the hum, and my head. Want to play telephone through the vents? 
-          I need a distraction, bad."
+        value: "Yeah, me too. Sometimes I miss the noise. The normal kind.  Now it\u2019s just me, the hum, and my head. Want to play telephone through the vents? I need a distraction, bad."
         type: 0
         typeString: 
       - title: Sequence
@@ -46030,7 +46416,7 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: 
+      userScript: 'Variable["ventTalked"] = true'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -46063,8 +46449,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Of course I do. Still haven't named her..or him. I've been thinking
-          about
+        value: 'Of course I do. Still haven''t named her... or him. I''ve been thinking about'
         type: 0
         typeString: 
       - title: Sequence
@@ -46125,7 +46510,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: are you sure it's a bug?
+        value: 'Are you sure it''s a bug?'
         type: 0
         typeString: 
       - title: Sequence
@@ -46319,8 +46704,7 @@ MonoBehaviour:
     - id: 24
       fields:
       - title: Title
-        value: Sneak a peek? Shoudn't that be accessible to us when we ask? Link
-          5
+        value: 'Sneak a peek? Shoudn''t that be accessible to us when we ask? Link 5'
         type: 0
         typeString: 
       - title: Description
@@ -46340,7 +46724,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: Sneak a peek? Shoudn't that be accessible to us when we ask?
+        value: 'Sneak a peek? Shouldn''t that be accessible to us when we ask?'
         type: 0
         typeString: 
       - title: Sequence
@@ -46430,8 +46814,7 @@ MonoBehaviour:
     - id: 26
       fields:
       - title: Title
-        value: I'm so bored, i'd say yes to about anyting, so challenge accepted,
-          I guess... Link 5
+        value: 'I''m so bored, i''d say yes to about anyting, so challenge accepted, I guess... Link 5'
         type: 0
         typeString: 
       - title: Description
@@ -46451,8 +46834,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: I'm so bored, i'd say yes to about anyting, so challenge accepted,
-          I guess...
+        value: 'I''m so bored, I''d say yes to about anything, so challenge accepted, I guess...'
         type: 0
         typeString: 
       - title: Sequence
@@ -47195,7 +47577,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: do you have a bug in your zone too?
+        value: Do you have a bug in your zone too?
         type: 0
         typeString: 
       - title: Sequence
