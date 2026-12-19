@@ -134,12 +134,19 @@ public static class PlaythroughSetup
             //state first so the systems find it in their Awake
             Undo.AddComponent<RileySegState>(go);
             Undo.AddComponent<CommissarySystem>(go);
-            Undo.AddComponent<LibrarySystem>(go);
             Undo.AddComponent<CommissaryFormUI>(go);
-            Undo.AddComponent<LibraryPromptUI>(go);
             Undo.AddComponent<PropertyBoxUI>(go);
             Undo.AddComponent<SegNoticeUI>(go);
             report.AppendLine("Added " + SegSystemsName + ".");
+        }
+        //the book cart is shared by every playthrough, so it lives apart (assign BookCartText's text by hand)
+        if(Object.FindFirstObjectByType<LibrarySystem>(FindObjectsInactive.Include) == null)
+        {
+            var cart = new GameObject("Book Cart");
+            Undo.RegisterCreatedObjectUndo(cart, "Add Book Cart");
+            Undo.AddComponent<LibrarySystem>(cart);
+            Undo.AddComponent<BookCartText>(cart);
+            report.AppendLine("Added Book Cart.");
         }
         Tag(go, PlayableCharacterMask.Riley, report);
         //starts off; the director turns it on only for Riley, so DC never gets seg notices or the RFI

@@ -4,25 +4,45 @@ using PixelCrushers.DialogueSystem;
 using UnityEngine;
 
 /// <summary>
-/// The daily library choice from the Riley Playthrough doc [design]: once a day, at a random moment, the book
-/// cart comes by. Riley picks one of a few titles (Go) or keeps what they have (Stay); the offer times out.
-/// Riley holds at most 3 books, which share the property box with commissary items. About one day a week has
-/// no library (lockdown, short staff), never two days in a row.
+/// The daily book cart [design]: once a day, at a random moment, the cart comes by. The player picks one of a
+/// few titles (Go) or keeps what they have (Stay); the offer times out. At most 3 books are held. About one day
+/// a week has no library (lockdown, short staff), never two days in a row.
+/// Runs in every playthrough on its own "Book Cart" object. In Riley's playthrough the books live in Riley's
+/// property box (sharing slots with commissary items); otherwise they're kept in <see cref="heldBooks"/>.
 /// </summary>
 public class LibrarySystem : SegDayListener
 {
+    [Tooltip("Left empty, Riley's state is found once Riley's segregation systems are active.")]
     [SerializeField] private RileySegState riley;
+    [Tooltip("Books held when there's no RileySegState (any playthrough other than Riley's).")]
+    [SerializeField] private List<string> heldBooks = new List<string>();
 
     [Header("Books [design]")]
     [SerializeField] private string[] titles =
     {
+        //readable: these match Resources/Books/catalog.json titles exactly, so they open in the book reader
         "The Count of Monte Cristo",
+        "The Call of the Wild",
+        "Moby-Dick",
+        "The Arabian Nights",
+        "Frankenstein",
+        "Narrative of the Life of Frederick Douglass",
+        "The Ballad of Reading Gaol",
+        "De Profundis",
+        "The Adventures of Sherlock Holmes",
+        "Treasure Island",
+        "The Odyssey",
+        "Meditations",
+        "Walden",
+        "The Time Machine",
+        "The Souls of Black Folk",
+        "Pride and Prejudice",
+        //flavor only (no text in the catalog)
         "Of Mice and Men",
         "The Old Man and the Sea",
         "Man's Search for Meaning",
         "The Autobiography of Malcolm X",
         "Into the Wild",
-        "Call of the Wild",
         "GED Prep: Math",
         "GED Prep: Reading & Writing",
         "Know Your Rights (Prisoner Handbook)",
@@ -53,6 +73,8 @@ public class LibrarySystem : SegDayListener
     [Header("Testing")]
     [Tooltip("0 = different every run. Any other value replays the same rolls.")]
     [SerializeField] private int randomSeed;
+    [Tooltip("Bring the cart as soon as each day starts, ignoring no-library days. Turn off for real play.")]
+    [SerializeField] private bool arriveImmediately;
 
     private readonly HashSet<int> noLibraryDays = new HashSet<int>();
     private System.Random rng;
@@ -62,22 +84,35 @@ public class LibrarySystem : SegDayListener
 
     /// <summary>Raised when the cart arrives, with the titles on offer.</summary>
     public event Action<string[]> PromptOpened;
-    /// <summary>Raised when Riley picks, stays, or the cart moves on.</summary>
+    /// <summary>Raised when the player picks, stays, or the cart moves on.</summary>
     public event Action PromptClosed;
+    /// <summary>Raised with each line the cart has for the player ("You take Moby-Dick."). BookCartText shows it.</summary>
+    public event Action<string> Message;
 
     public bool IsPromptOpen { get; private set; }
     public IReadOnlyList<string> Offer => offer;
     public float SecondsLeft => IsPromptOpen ? Mathf.Max(0f, promptDeadline - Time.time) : 0f;
-    public RileySegState Riley => riley;
-    public bool IsAtBookLimit => riley.books.Count >= maxBooksHeld;
-    /// <summary>The book that goes back on the cart if Riley takes a new one while at the limit.</summary>
-    public string BookToReturn => IsAtBookLimit && riley.books.Count > 0 ? riley.books[0] : null;
+
+    /// <summary>Riley's state, or null outside Riley's playthrough. Looked up lazily: Riley's systems are
+    /// switched on only after the character select, well after this component wakes up.</summary>
+    public RileySegState Riley
+    {
+        get
+        {
+            if(riley == null) riley = FindFirstObjectByType<RileySegState>();
+            return riley;
+        }
+    }
+
+    /// <summary>The books the player has right now.</summary>
+    public IReadOnlyList<string> HeldBooks => Riley != null ? Riley.books : heldBooks;
+    public bool IsAtBookLimit => HeldBooks.Count >= maxBooksHeld;
+    /// <summary>The book that goes back on the cart if the player takes a new one while at the limit.</summary>
+    public string BookToReturn => IsAtBookLimit && HeldBooks.Count > 0 ? HeldBooks[0] : null;
     public bool IsNoLibraryDay(int day) => noLibraryDays.Contains(day);
 
     void Awake()
     {
-        if(riley == null) riley = GetComponent<RileySegState>();
-        if(riley == null) riley = FindFirstObjectByType<RileySegState>();
         rng = randomSeed != 0 ? new System.Random(randomSeed) : new System.Random();
         if(scheduleNoLibraryDays) PlanNoLibraryDays();
     }
@@ -104,13 +139,22 @@ public class LibrarySystem : SegDayListener
         string title = offer[index];
 
         string returned = BookToReturn;
-        if(returned == null && riley.FreeSlots <= 0)
+        RileySegState rileyState = Riley;
+        if(returned == null && rileyState != null && rileyState.FreeSlots <= 0)
         {
-            SegNotice.Post("Your property box is full. Make room before taking a book.");
+            Say("Your property box is full. Make room before taking a book.");
             return;
         }
-        if(returned != null) riley.RemoveBook(returned);
-        riley.AddBook(title);
+        if(rileyState != null)
+        {
+            if(returned != null) rileyState.RemoveBook(returned);
+            rileyState.AddBook(title);
+        }
+        else
+        {
+            if(returned != null) heldBooks.Remove(returned);
+            heldBooks.Add(title);
+        }
 
         ClosePrompt(returned != null
             ? "You hand back " + returned + " and take " + title + "."
@@ -139,9 +183,14 @@ public class LibrarySystem : SegDayListener
         cartArrivesAt = float.PositiveInfinity;
 
         if(day > SegCalendar.TotalDays) return;
+        if(arriveImmediately)
+        {
+            cartArrivesAt = Time.time;
+            return;
+        }
         if(noLibraryDays.Contains(day))
         {
-            SegNotice.Post("No library today. Short staff.");
+            Say("No library today. Short staff.");
             return;
         }
 
@@ -154,12 +203,12 @@ public class LibrarySystem : SegDayListener
     {
         if(skipDuringLockdown && game != null && game.isLockdown)
         {
-            SegNotice.Post("No library today. The unit is on lockdown.");
+            Say("No library today. The unit is on lockdown.");
             return;
         }
         if(skipDuringBookBan && DialogueLua.GetVariable("bookBan").asBool)
         {
-            SegNotice.Post("The book cart doesn't come. There's a book ban.");
+            Say("The book cart doesn't come. There's a book ban.");
             return;
         }
 
@@ -168,23 +217,32 @@ public class LibrarySystem : SegDayListener
 
         IsPromptOpen = true;
         promptDeadline = Time.time + promptTimeoutSeconds;
-        SegNotice.Post("An officer pushes the book cart up to your door.");
+        Say("An officer pushes the book cart up to your door.");
         PromptOpened?.Invoke(offer);
     }
 
     private void ClosePrompt(string message)
     {
         IsPromptOpen = false;
-        if(message != null) SegNotice.Post(message);
+        if(message != null) Say(message);
         PromptClosed?.Invoke();
+    }
+
+    private void Say(string message)
+    {
+        Debug.Log("[BookCart] " + message);
+        Message?.Invoke(message);
     }
 
     private string[] PickOffer()
     {
         var pool = new List<string>();
+        IReadOnlyList<string> held = HeldBooks;
         foreach(string title in titles)
         {
-            if(!riley.books.Contains(title)) pool.Add(title);
+            bool alreadyHeld = false;
+            for(int i = 0; i < held.Count && !alreadyHeld; i++) alreadyHeld = held[i] == title;
+            if(!alreadyHeld) pool.Add(title);
         }
         //partial Fisher-Yates: the first n entries end up a random sample
         int count = Mathf.Min(titlesOffered, pool.Count);
